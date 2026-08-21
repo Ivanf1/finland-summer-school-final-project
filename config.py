@@ -3,8 +3,8 @@ DEBUG = True
 # 3 Hz
 SEND_INTERVAL = 3
 
-# threshold | hough
-DETECTION_METHOD = "threshold"
+# threshold | hough | color
+DETECTION_METHOD = "color"
 
 # -------------------------------------------------------------------------
 # Camera
@@ -51,6 +51,16 @@ COLOR_PARAMS = dict(
 #     max_area=2000,           # pixel^2, reject blobs larger than this (not a cup)
 #     min_circularity=0.66,     # 1.0 = perfect circle; rejects elongated glare streaks etc.
 # )
+
+CUP_COLOR_RANGES = {
+    "blue": [
+        ((85, 180, 150), (110, 255, 255)),
+    ],
+    "red": [
+        ((0, 140, 140), (12, 255, 255)),
+        ((168, 140, 140), (179, 255, 255)),
+    ],
+}
 
 
 # -------------------------------------------------------------------------

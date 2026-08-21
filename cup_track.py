@@ -46,3 +46,10 @@ class CupTrack:
     def mark_missed(self):
         self.missed_frames += 1
         self.stable_frames = 0  # a missed frame breaks "currently sitting still"
+
+    def get_settled_snapshot(tracks):
+        if not tracks:
+            return None
+        if not all(track.confirmed and track.is_stable for track in tracks):
+            return None
+        return [(track.position[0], track.position[1], track.radius) for track in tracks]
